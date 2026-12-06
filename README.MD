@@ -104,13 +104,96 @@ Question ──► Embedding de la question ──► Recherche (top-k) ◄─�
 
 ```
 Agent-recherche-documentaire/
-├── data/               # Dataset (ou extrait)
+├── data/
+│   ├── raw/            # Documents source pris en charge (à fournir)
+│   └── processed/      # Documents nettoyés en JSONL (générés)
 ├── notebooks/          # Exploration et tests
-├── src/                # Code source de l'agent
+├── src/
+│   ├── ingestion/          # Commande reproductible d'ingestion
+│   ├── document_ingestion/ # Ingestion et nettoyage du corpus
+│   └── processing/         # Chunking et évaluation des embeddings
+├── reports/                # Rapports d'évaluation générés
+├── tests/              # Tests pytest
 ├── app.py              # Interface (Streamlit/Gradio)
 ├── requirements.txt    # Dépendances Python
 └── README.md
 ```
+
+### Ingestion et préparation du corpus
+
+Les loaders acceptent les fichiers PDF (PyMuPDF), TXT, CSV, HTML locaux et les
+pages HTML accessibles en HTTP(S). Les CSV doivent contenir une colonne parmi
+`content`, `article`, `text` ou `abstract`. Les autres colonnes sont conservées
+dans les métadonnées. Le PDF est représenté par une entrée par page; les autres
+formats produisent une entrée par fichier/ligne CSV. Les doublons de contenu
+sont retirés et leurs sources alternatives sont conservées dans
+`metadata.duplicate_sources`.
+
+```bash
+pip install -e ".[test]"
+python -m ingestion.run_ingestion
+python -m pytest
+```
+
+Sans argument, la commande ingère le corpus de démonstration de
+`data/raw/demo/`; des chemins de fichiers ou dossiers compatibles peuvent aussi
+être fournis. Le pipeline crée `data/processed/documents.jsonl` et chaque ligne
+est un document JSON autonome.
+
+Le dossier `data/processed/` est une sortie générée; aucun dataset distant n'est
+téléchargé par l'ingestion. Les URL HTML ne sont récupérées que lorsqu'elles
+sont explicitement fournies. Le fichier JSON ArXiv déjà présent dans `data/`
+n'est pas un format pris en charge par cette étape et n'est pas lu par défaut.
+Le dossier `data/raw/demo/` contient des documents originaux de démonstration;
+ils ne proviennent pas du dataset Kaggle.
+
+### Chunking et comparaison des embeddings
+
+Le chunker lit le JSONL du sprint 1 et conserve la provenance des documents.
+Il préfère les fins de paragraphes, de phrases puis de mots, tout en respectant
+la taille maximale et le chevauchement configurés.
+
+```bash
+# Produire un fichier chunks.json avec une configuration individuelle
+python -m processing.chunker --input data/processed/documents.jsonl --chunk-size 500 --overlap 100
+
+# Installer les modèles uniquement pour exécuter l'évaluation
+pip install -e ".[embeddings,test]"
+```
+
+La comparaison complète des trois tailles (300/50, 500/100, 800/150) et des
+deux modèles exige un corpus JSONL et un jeu d'évaluation annoté. Créer
+`data/evaluation/questions.json` comme liste de questions avec, pour chacune,
+les identifiants de documents pertinents :
+
+```json
+[
+  {
+    "question": "Question vérifiée par rapport au corpus",
+    "language": "fr",
+    "relevant_document_ids": ["identifiant-document"]
+  }
+]
+```
+
+Les identifiants doivent être jugés à partir du corpus réel. Le champ
+`language` est recommandé (code ISO, par exemple `en` ou `fr`) : les scores
+par langue permettront de comparer la compatibilité observée au-delà des
+descriptions générales des modèles. Le benchmark ne fabrique ni documents ni
+résultats. Puis lancer :
+
+```bash
+python -m processing.benchmark --device cpu
+```
+
+Les vecteurs sont normalisés et mesurés avec Recall@5, MRR, temps d'encodage et
+dimension. Un modèle est chargé une fois par exécution et le cache standard de
+Sentence Transformers est réutilisé. Le modèle et la configuration ayant le
+meilleur Recall@k (puis MRR, puis débit en cas d'égalité) sont inscrits dans
+`reports/embedding_benchmark.json` et `reports/embedding_comparison.md`; leurs
+chunks sont enregistrés dans `data/processed/chunks.json`.
+`--local-files-only` désactive tout téléchargement de modèle si seuls les
+modèles déjà en cache doivent être utilisés.
 
 ## 11. Installation et utilisation
 

@@ -1,0 +1,7 @@
+Dense vector search and ranking
+
+An embedding is a fixed-length numeric representation of text. A text encoder places semantically related passages near one another in vector space, even when they do not share every keyword. For cosine search, vectors are commonly L2-normalized; the dot product between normalized vectors is then their cosine similarity. Higher scores indicate closer directions, not proof that a passage answers a question.
+
+For a query, the system embeds the question, compares it with the stored chunk vectors, and returns the highest-scoring candidates. A vector index can accelerate this step for a large collection. A small corpus can use an exact matrix comparison, which is simple to reproduce but costs more as the number of chunks grows. The index must keep each vector aligned with its chunk identifier and source metadata.
+
+Dense retrieval can miss exact names, rare identifiers, or newly introduced terminology. A hybrid search can combine vector similarity with lexical matching, then rerank the merged candidates. Whichever method is used, evaluation should use judged relevant documents rather than assuming that a high similarity score is a correct answer.

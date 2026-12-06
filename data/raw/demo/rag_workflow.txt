@@ -1,0 +1,7 @@
+Retrieval-Augmented Generation: a small-system design note
+
+Retrieval-Augmented Generation (RAG) connects a language model to a collection of trusted documents. A request first becomes a search query. A retriever finds a short list of relevant passages, and a generator receives those passages together with the question. The answer should be grounded in the supplied evidence; retrieval does not guarantee that the evidence is complete, so an application should say when it cannot support an answer.
+
+An ingestion stage extracts text and source metadata from files. A preparation stage removes empty or repeated text and divides documents into chunks. An embedding model maps each chunk to a numeric vector. At question time the same model encodes the query, and nearest-neighbour search ranks candidate chunks. The application can then show the title, section, and source next to its response.
+
+This design separates retrieval quality from answer quality. A relevant passage must first be found; a generator cannot cite evidence that was never retrieved. Evaluation should therefore include retrieval tests as well as checks that final claims are supported by cited passages. The corpus, question, retrieved text, and final citation should remain traceable throughout the pipeline.

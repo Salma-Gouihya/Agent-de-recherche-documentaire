@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-ingestion"
+version = "0.1.0"
+description = "Document ingestion and cleaning for the N1 research agent"
+requires-python = ">=3.10"
+dependencies = ["PyMuPDF>=1.24,<2", "numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+embeddings = [
+    "sentence-transformers>=3,<6",
+    "transformers>=4.41,<5",
+    "huggingface-hub>=0.23,<1",
+]
+retrieval = ["chromadb>=1,<2"]
+
+[project.scripts]
+ingest-documents = "document_ingestion.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["integration: tests using the real local corpus, model, and ChromaDB"]

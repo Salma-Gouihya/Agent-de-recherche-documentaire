@@ -1,0 +1,7 @@
+Chunk boundaries, size, and overlap
+
+Chunking converts a long source into passages that fit the retrieval and language-model context limits. A chunk should preserve enough surrounding context to be understandable on its own. Paragraphs and sentence boundaries are useful stopping points; splitting in the middle of a sentence can separate a claim from its explanation.
+
+Overlap repeats a small suffix of one chunk at the beginning of the next. It can preserve a definition or transition that crosses a boundary, but excessive overlap creates many near-duplicate candidates and increases embedding and search work. Chunk size has a similar trade-off: very short chunks may lose context, while very long chunks may dilute the specific answer among unrelated material.
+
+No single character limit is universally best. Compare several limits on the same corpus and the same manually judged questions. Record the overlap, chunk count, retrieval metric, and encoding time for each run. Keep document identifiers, source, section, and character offsets on every chunk so that retrieved text can be traced back to the original passage.

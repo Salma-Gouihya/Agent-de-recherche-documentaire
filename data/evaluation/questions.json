@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What are the main stages in a retrieval-augmented generation pipeline, and how should its answer be grounded?",
+    "language": "en",
+    "relevant_document_ids": ["046985575099cefcf1cc3f074e190c75fd9be3412b5ca0d45e8edee783105d62"]
+  },
+  {
+    "question": "Why are vectors normalized for cosine search, and what does a higher similarity score mean?",
+    "language": "en",
+    "relevant_document_ids": ["7a32c6c464b8f756ecbd2181422ae6afa67df2eb4fa1de2e2806512bbb8567e4"]
+  },
+  {
+    "question": "What is the purpose of chunk overlap, and what trade-offs does it introduce?",
+    "language": "en",
+    "relevant_document_ids": ["1ff1926a4566babf556caba403150414c213f077888b518c64a9e2a1fbaf3221"]
+  },
+  {
+    "question": "How are Recall@5 and MRR defined in a retrieval evaluation?",
+    "language": "en",
+    "relevant_document_ids": ["f64caad818593282d409bcf99cdd0ab6887bd874e21b09cca027bf51ac7027fc"]
+  },
+  {
+    "question": "Which source and location metadata should be retained for CSV rows and PDF pages?",
+    "language": "en",
+    "relevant_document_ids": ["49cc01585af65b6e470731c578c7f6ecc4622e321efb028dca7d00efc250f6ed", "50b697b88720e7455d08b40e78290d67cec2715a6c827854e4cf6db2af2df463"]
+  },
+  {
+    "question": "Pourquoi un modèle d'embeddings multilingue ne garantit-il pas les mêmes performances pour chaque langue ?",
+    "language": "fr",
+    "relevant_document_ids": ["8b4e1573b59d7e1222436be373a8e1a3fe36078ee4e8a969d4f5597ad3d33a84"]
+  },
+  {
+    "question": "Quels champs permettent de relier un chunk à son document et à sa source d'origine ?",
+    "language": "fr",
+    "relevant_document_ids": ["49cc01585af65b6e470731c578c7f6ecc4622e321efb028dca7d00efc250f6ed", "50b697b88720e7455d08b40e78290d67cec2715a6c827854e4cf6db2af2df463"]
+  },
+  {
+    "question": "Pourquoi faut-il comparer plusieurs tailles de chunk avec les mêmes questions et annotations ?",
+    "language": "fr",
+    "relevant_document_ids": ["5129e2cf34990f7b539f14d8f0308cf239a89b3ced2bf97039473bfa1f3e4613"]
+  },
+  {
+    "question": "Comment calcule-t-on le MRR lorsqu'un document pertinent apparaît au rang deux ?",
+    "language": "fr",
+    "relevant_document_ids": ["ca366385cf45789941581587eb5702a40c919b246867e15321d5b4d3dc7e173a"]
+  },
+  {
+    "question": "Pourquoi un résultat sur dix questions de démonstration ne suffit-il pas pour conclure à une performance générale ?",
+    "language": "fr",
+    "relevant_document_ids": ["f64caad818593282d409bcf99cdd0ab6887bd874e21b09cca027bf51ac7027fc"]
+  }
+]

@@ -1,0 +1,218 @@
+{
+  "selection_policy": "highest Recall@k, then MRR, then chunks per second",
+  "selected_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "selected_chunk_size": 500,
+  "selected_overlap": 100,
+  "results": [
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "language_profile": "English-focused",
+      "languages_evaluated": [
+        "en",
+        "fr"
+      ],
+      "chunk_size": 300,
+      "overlap": 50,
+      "chunk_count": 39,
+      "embedding_dimension": 384,
+      "model_load_seconds": 12.789671700000326,
+      "query_embedding_seconds": 0.2540254999998979,
+      "embedding_seconds": 0.5840806999999586,
+      "total_embedding_seconds": 0.8381061999998565,
+      "chunks_per_second": 66.77159508951891,
+      "device": "cpu",
+      "top_k": 5,
+      "question_count": 10,
+      "language_metrics": {
+        "en": {
+          "recall_at_5": 1.0,
+          "mrr": 0.9,
+          "search_seconds": 0.00011790000007749768
+        },
+        "fr": {
+          "recall_at_5": 0.8,
+          "mrr": 0.8,
+          "search_seconds": 8.04999999672873e-05
+        }
+      },
+      "recall_at_5": 0.9,
+      "mrr": 0.85,
+      "search_seconds": 0.00022909999961484573
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "language_profile": "English-focused",
+      "languages_evaluated": [
+        "en",
+        "fr"
+      ],
+      "chunk_size": 500,
+      "overlap": 100,
+      "chunk_count": 22,
+      "embedding_dimension": 384,
+      "model_load_seconds": 12.789671700000326,
+      "query_embedding_seconds": 0.2540254999998979,
+      "embedding_seconds": 0.5303296999995837,
+      "total_embedding_seconds": 0.7843551999994816,
+      "chunks_per_second": 41.48362801483166,
+      "device": "cpu",
+      "top_k": 5,
+      "question_count": 10,
+      "language_metrics": {
+        "en": {
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "search_seconds": 6.230000008144998e-05
+        },
+        "fr": {
+          "recall_at_5": 1.0,
+          "mrr": 0.85,
+          "search_seconds": 6.849999999758438e-05
+        }
+      },
+      "recall_at_5": 1.0,
+      "mrr": 0.925,
+      "search_seconds": 0.000152900000102818
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "language_profile": "English-focused",
+      "languages_evaluated": [
+        "en",
+        "fr"
+      ],
+      "chunk_size": 800,
+      "overlap": 150,
+      "chunk_count": 16,
+      "embedding_dimension": 384,
+      "model_load_seconds": 12.789671700000326,
+      "query_embedding_seconds": 0.2540254999998979,
+      "embedding_seconds": 0.5760611999999128,
+      "total_embedding_seconds": 0.8300866999998107,
+      "chunks_per_second": 27.774826702444848,
+      "device": "cpu",
+      "top_k": 5,
+      "question_count": 10,
+      "language_metrics": {
+        "en": {
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "search_seconds": 8.399999978792039e-05
+        },
+        "fr": {
+          "recall_at_5": 1.0,
+          "mrr": 0.9,
+          "search_seconds": 7.989999994606478e-05
+        }
+      },
+      "recall_at_5": 1.0,
+      "mrr": 0.95,
+      "search_seconds": 0.00021870000000490109
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "language_profile": "multilingual",
+      "languages_evaluated": [
+        "en",
+        "fr"
+      ],
+      "chunk_size": 300,
+      "overlap": 50,
+      "chunk_count": 39,
+      "embedding_dimension": 384,
+      "model_load_seconds": 4.9971175000000585,
+      "query_embedding_seconds": 0.30947390000028463,
+      "embedding_seconds": 0.8712294000001748,
+      "total_embedding_seconds": 1.1807033000004594,
+      "chunks_per_second": 44.76432957840056,
+      "device": "cpu",
+      "top_k": 5,
+      "question_count": 10,
+      "language_metrics": {
+        "en": {
+          "recall_at_5": 1.0,
+          "mrr": 0.9,
+          "search_seconds": 7.330000016736449e-05
+        },
+        "fr": {
+          "recall_at_5": 1.0,
+          "mrr": 0.8,
+          "search_seconds": 6.859999984953902e-05
+        }
+      },
+      "recall_at_5": 1.0,
+      "mrr": 0.85,
+      "search_seconds": 0.0001710000001367007
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "language_profile": "multilingual",
+      "languages_evaluated": [
+        "en",
+        "fr"
+      ],
+      "chunk_size": 500,
+      "overlap": 100,
+      "chunk_count": 22,
+      "embedding_dimension": 384,
+      "model_load_seconds": 4.9971175000000585,
+      "query_embedding_seconds": 0.30947390000028463,
+      "embedding_seconds": 0.9583712000003288,
+      "total_embedding_seconds": 1.2678451000006135,
+      "chunks_per_second": 22.955614692921127,
+      "device": "cpu",
+      "top_k": 5,
+      "question_count": 10,
+      "language_metrics": {
+        "en": {
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "search_seconds": 7.579999964946182e-05
+        },
+        "fr": {
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "search_seconds": 7.069999992381781e-05
+        }
+      },
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "search_seconds": 0.00020119999999224092
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "language_profile": "multilingual",
+      "languages_evaluated": [
+        "en",
+        "fr"
+      ],
+      "chunk_size": 800,
+      "overlap": 150,
+      "chunk_count": 16,
+      "embedding_dimension": 384,
+      "model_load_seconds": 4.9971175000000585,
+      "query_embedding_seconds": 0.30947390000028463,
+      "embedding_seconds": 0.6990799000000152,
+      "total_embedding_seconds": 1.0085538000002998,
+      "chunks_per_second": 22.887226481550467,
+      "device": "cpu",
+      "top_k": 5,
+      "question_count": 10,
+      "language_metrics": {
+        "en": {
+          "recall_at_5": 1.0,
+          "mrr": 0.9,
+          "search_seconds": 6.540000003951718e-05
+        },
+        "fr": {
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "search_seconds": 6.2199999774748e-05
+        }
+      },
+      "recall_at_5": 1.0,
+      "mrr": 0.95,
+      "search_seconds": 0.00016040000036809943
+    }
+  ]
+}

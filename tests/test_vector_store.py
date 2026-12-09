@@ -40,6 +40,31 @@ def test_persistent_collection_metadata_and_reopen(tmp_path) -> None:
     finally:
         reopened.close()
 
+def test_arxiv_metadata_survives_vector_store_roundtrip(tmp_path) -> None:
+    store = VectorStore(tmp_path / "db", "arxiv_test")
+    try:
+        chunk = {
+            **make_chunk(),
+            "metadata": {
+                "arxiv_id": "2301.12345",
+                "authors": "Author A, Author B",
+                "categories": "cs.AI, cs.LG",
+                "doi": "10.1234/example",
+                "update_date": "2023-01-25",
+            },
+        }
+
+        store.upsert(
+            [chunk],
+            np.array([[1.0, 0.0]], dtype=np.float32),
+            "test-model",
+        )
+
+        results = store.query([1.0, 0.0])
+
+        assert results[0]["metadata"] == chunk["metadata"]
+    finally:
+        store.close()
 
 def test_upsert_is_idempotent_for_existing_chunk_ids(tmp_path) -> None:
     store = VectorStore(tmp_path / "db", "test_chunks")

@@ -1,0 +1,26 @@
+{
+  "input_file": "data\\arxiv-metadata-oai-snapshot.json",
+  "output_file": "data\\arxiv\\processed\\documents.jsonl",
+  "total_lines_read": 844252,
+  "invalid_json_lines": 1,
+  "articles_matching_categories": 30336,
+  "articles_without_abstract": 0,
+  "eligible_articles": 30336,
+  "selected_articles": 10000,
+  "sample_size_requested": 10000,
+  "random_seed": 42,
+  "target_categories": [
+    "cs.AI",
+    "cs.CL",
+    "cs.IR",
+    "cs.LG",
+    "stat.ML"
+  ],
+  "selected_category_counts": {
+    "cs.LG": 4336,
+    "cs.AI": 3313,
+    "cs.IR": 1019,
+    "cs.CL": 1543,
+    "stat.ML": 3383
+  }
+}

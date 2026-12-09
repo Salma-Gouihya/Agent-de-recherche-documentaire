@@ -222,16 +222,35 @@ class VectorStore:
                 raise ValueError("Chunk chunk_index must be a non-negative integer")
             ids.append(chunk["chunk_id"])
             documents.append(chunk["text"])
-            metadatas.append(
-                {
-                    "chunk_id": chunk["chunk_id"],
-                    "document_id": chunk["document_id"],
-                    "title": chunk["title"],
-                    "source": chunk["source"],
-                    "section": "" if chunk["section"] is None else chunk["section"],
-                    "chunk_index": chunk["chunk_index"],
-                }
-            )
+            chroma_metadata = {
+                "chunk_id": chunk["chunk_id"],
+                "document_id": chunk["document_id"],
+                "title": chunk["title"],
+                "source": chunk["source"],
+                "section": "" if chunk["section"] is None else chunk["section"],
+                "chunk_index": chunk["chunk_index"],
+            }
+
+            source_metadata = chunk.get("metadata", {})
+            if not isinstance(source_metadata, dict):
+                raise ValueError("Chunk metadata must be a dictionary")
+
+            for key, value in source_metadata.items():
+                if not isinstance(key, str) or not key.strip():
+                    raise ValueError("Metadata keys must be non-empty strings")
+                if value is None:
+                    continue
+                if not isinstance(value, (str, int, float, bool)):
+                    raise ValueError(
+                        f"Unsupported metadata value for {key!r}: "
+                        "expected a string, number, boolean or None"
+                    )
+                if isinstance(value, float) and not math.isfinite(value):
+                    raise ValueError(f"Metadata value for {key!r} must be finite")
+
+                chroma_metadata[f"source_meta_{key}"] = value
+
+            metadatas.append(chroma_metadata)
         if len(set(ids)) != len(ids):
             raise ValueError("Chunk IDs must be unique within an upsert batch")
         self.configure_embeddings(model_name, dimension)
@@ -307,6 +326,12 @@ class VectorStore:
             distance_value = float(distance)
             if not math.isfinite(distance_value):
                 raise VectorStoreError(f"Chroma returned an invalid cosine distance for {chunk_id!r}")
+            source_metadata = {
+                key[len("source_meta_"):]: value
+                for key, value in metadata.items()
+                if key.startswith("source_meta_")
+            }
+
             results.append(
                 {
                     "chunk_id": chunk_id,
@@ -316,6 +341,7 @@ class VectorStore:
                     "source": metadata["source"],
                     "section": metadata["section"] or None,
                     "chunk_index": int(metadata["chunk_index"]),
+                    "metadata": source_metadata,
                     "score": 1.0 - distance_value,
                 }
             )

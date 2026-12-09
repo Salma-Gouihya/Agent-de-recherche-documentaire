@@ -1,0 +1,10 @@
+﻿question_id,language,question,relevant_ids,retrieved_ids,precision_at_5,recall_at_5,reciprocal_rank
+Q01,en,How can artificial intelligence improve machine learning?,1511.01987;1701.03868;1610.08251,1511.01987;1701.03868;1610.08251;1601.05764;1206.5538,0.6,1.0,1.0
+Q02,fr,Quelles méthodes permettent de réduire les biais et d'améliorer l'équité des algorithmes de machine learning ?,1601.05764,1603.05642;1601.05764;1411.6358;1208.2925;1606.04838,0.2,1.0,0.5
+Q03,fr,Comment les modèles de deep learning peuvent-ils améliorer la reconnaissance automatique des images ?,1611.03718;1505.00308;1511.05175;1512.05246,1611.03718;1505.00308;1409.4127;1511.05175;1512.05246,0.8,1.0,1.0
+Q04,en,How can deep learning improve image classification?,1512.05246;1505.00308;1312.5242;1401.5535,1512.05246;1505.00308;1312.5242;1412.3397;1401.5535,0.8,1.0,1.0
+Q05,en,What techniques are used for natural language processing?,1403.6381;1307.5393;1510.00726;0911.0894;1206.0042,1403.6381;1307.5393;1510.00726;0911.0894;1206.0042,1.0,1.0,1.0
+Q06,fr,Comment fonctionne l'apprentissage par transfert en intelligence artificielle ?,1605.08512,1611.07725;1703.04813;1703.06597;1604.00289;1605.08512,0.2,1.0,0.2
+Q07,en,How can machine learning detect anomalies in data?,1611.03898;1112.3329;1410.4355;1611.03941;1601.06105,1611.03898;1112.3329;1410.4355;1611.03941;1601.06105,1.0,1.0,1.0
+Q08,fr,Quelles sont les méthodes de recommandation basées sur le machine learning ?,1511.00792,1703.07915;1511.00792;1506.02371;1511.01987;1507.02188,0.2,1.0,0.5
+Q09,en,How can neural networks be used for time series forecasting?,1703.07015;1302.6210;1703.04691,1703.07015;1302.6210;1703.04691;1509.08333;1510.02830,0.6,1.0,1.0

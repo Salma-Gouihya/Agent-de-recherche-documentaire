@@ -9,3 +9,7 @@ __pycache__/
 
 build/
 dist/
+
+# ArXiv dataset - generated data (do not commit)
+data/arxiv/raw/
+data/arxiv/processed/

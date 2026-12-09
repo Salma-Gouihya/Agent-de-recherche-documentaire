@@ -82,7 +82,26 @@ def test_jsonl_loading_and_json_chunk_persistence(tmp_path: Path) -> None:
     assert records[0]["chunk_id"] == chunks[0].chunk_id
     assert records[0]["char_start"] == 0
 
+def test_chunk_preserves_arxiv_metadata() -> None:
+    metadata = {
+        "arxiv_id": "2301.12345",
+        "authors": "Author A, Author B",
+        "categories": "cs.AI, cs.LG",
+        "doi": "10.1234/example",
+        "update_date": "2023-01-25",
+    }
 
+    document = {
+        **make_document("A scientific abstract about artificial intelligence."),
+        "metadata": metadata,
+    }
+
+    chunks = chunk_document(document, ChunkConfig(300, 50))
+
+    assert len(chunks) == 1
+    assert chunks[0].metadata == metadata
+    assert chunks[0].to_dict()["metadata"]["arxiv_id"] == "2301.12345"
+    
 class FakeModel:
     def __init__(self) -> None:
         self.calls: list[list[str]] = []

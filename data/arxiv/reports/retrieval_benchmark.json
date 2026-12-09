@@ -1,0 +1,92 @@
+[
+  {
+    "question_id": "Q01",
+    "language": "en",
+    "question": "How can artificial intelligence improve machine learning?",
+    "relevant_ids": "1511.01987;1701.03868;1610.08251",
+    "retrieved_ids": "1511.01987;1701.03868;1610.08251;1601.05764;1206.5538",
+    "precision_at_5": 0.6,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "Q02",
+    "language": "fr",
+    "question": "Quelles méthodes permettent de réduire les biais et d'améliorer l'équité des algorithmes de machine learning ?",
+    "relevant_ids": "1601.05764",
+    "retrieved_ids": "1603.05642;1601.05764;1411.6358;1208.2925;1606.04838",
+    "precision_at_5": 0.2,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "Q03",
+    "language": "fr",
+    "question": "Comment les modèles de deep learning peuvent-ils améliorer la reconnaissance automatique des images ?",
+    "relevant_ids": "1611.03718;1505.00308;1511.05175;1512.05246",
+    "retrieved_ids": "1611.03718;1505.00308;1409.4127;1511.05175;1512.05246",
+    "precision_at_5": 0.8,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "Q04",
+    "language": "en",
+    "question": "How can deep learning improve image classification?",
+    "relevant_ids": "1512.05246;1505.00308;1312.5242;1401.5535",
+    "retrieved_ids": "1512.05246;1505.00308;1312.5242;1412.3397;1401.5535",
+    "precision_at_5": 0.8,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "Q05",
+    "language": "en",
+    "question": "What techniques are used for natural language processing?",
+    "relevant_ids": "1403.6381;1307.5393;1510.00726;0911.0894;1206.0042",
+    "retrieved_ids": "1403.6381;1307.5393;1510.00726;0911.0894;1206.0042",
+    "precision_at_5": 1.0,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "Q06",
+    "language": "fr",
+    "question": "Comment fonctionne l'apprentissage par transfert en intelligence artificielle ?",
+    "relevant_ids": "1605.08512",
+    "retrieved_ids": "1611.07725;1703.04813;1703.06597;1604.00289;1605.08512",
+    "precision_at_5": 0.2,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 0.2
+  },
+  {
+    "question_id": "Q07",
+    "language": "en",
+    "question": "How can machine learning detect anomalies in data?",
+    "relevant_ids": "1611.03898;1112.3329;1410.4355;1611.03941;1601.06105",
+    "retrieved_ids": "1611.03898;1112.3329;1410.4355;1611.03941;1601.06105",
+    "precision_at_5": 1.0,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  {
+    "question_id": "Q08",
+    "language": "fr",
+    "question": "Quelles sont les méthodes de recommandation basées sur le machine learning ?",
+    "relevant_ids": "1511.00792",
+    "retrieved_ids": "1703.07915;1511.00792;1506.02371;1511.01987;1507.02188",
+    "precision_at_5": 0.2,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 0.5
+  },
+  {
+    "question_id": "Q09",
+    "language": "en",
+    "question": "How can neural networks be used for time series forecasting?",
+    "relevant_ids": "1703.07015;1302.6210;1703.04691",
+    "retrieved_ids": "1703.07015;1302.6210;1703.04691;1509.08333;1510.02830",
+    "precision_at_5": 0.6,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0
+  }
+]

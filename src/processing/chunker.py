@@ -7,7 +7,7 @@ import logging
 import os
 import re
 import tempfile
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -44,6 +44,7 @@ class Chunk:
     overlap: int
     char_start: int
     char_end: int
+    metadata: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -73,7 +74,9 @@ def chunk_document(document: dict[str, Any], config: ChunkConfig) -> list[Chunk]
     missing = [field for field in required if field not in document]
     if missing:
         raise ValueError(f"Document is missing required fields: {', '.join(missing)}")
-
+    metadata = document.get("metadata", {})
+    if not isinstance(metadata, dict):
+        raise ValueError("Document metadata must be a dictionary")
     content = document["content"]
     if not isinstance(content, str):
         raise ValueError("Document content must be a string")
@@ -108,6 +111,7 @@ def chunk_document(document: dict[str, Any], config: ChunkConfig) -> list[Chunk]
                     overlap=config.overlap,
                     char_start=start,
                     char_end=end,
+                    metadata=metadata.copy(),
                 )
             )
 

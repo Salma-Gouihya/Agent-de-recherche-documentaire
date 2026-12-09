@@ -540,3 +540,28 @@ def test_prompt_injection_remains_defended_with_partial_answer_instructions() ->
     assert response.abstained is True
     assert response.answer == ABSTENTION_MESSAGE
     assert response.sources == []
+
+
+def test_build_citations_preserves_arxiv_metadata() -> None:
+    passage = make_passage(
+        chunk_id="arxiv-chunk-1",
+        document_id="arxiv:2301.12345",
+        title="Example arXiv paper",
+        source="https://arxiv.org/abs/2301.12345",
+        text="Abstract text for the arXiv paper.",
+    )
+    passage["metadata"] = {
+        "arxiv_id": "2301.12345",
+        "authors": "Author A, Author B",
+        "categories": "cs.AI, cs.LG",
+        "doi": "10.1234/example",
+        "update_date": "2023-01-25",
+    }
+
+    citation = build_citations([passage])[0]
+
+    assert citation.arxiv_id == "2301.12345"
+    assert citation.authors == "Author A, Author B"
+    assert citation.categories == "cs.AI, cs.LG"
+    assert citation.doi == "10.1234/example"
+    assert citation.update_date == "2023-01-25"

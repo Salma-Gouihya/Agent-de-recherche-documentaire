@@ -33,6 +33,11 @@ class SourceCitation:
     score: float
     excerpt: str
     cited: bool = False
+    arxiv_id: str | None = None
+    authors: str | None = None
+    categories: str | None = None
+    doi: str | None = None
+    update_date: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -89,6 +94,9 @@ def build_citations(passages: Sequence[dict[str, Any]]) -> list[SourceCitation]:
     for index, passage in enumerate(passages, start=1):
         source_raw = str(passage["source"])
         score = extract_valid_score(passage)
+        metadata = passage.get("metadata", {})
+        if not isinstance(metadata, dict):
+            metadata = {}
         citations.append(
             SourceCitation(
                 source_id=f"S{index}",
@@ -102,6 +110,11 @@ def build_citations(passages: Sequence[dict[str, Any]]) -> list[SourceCitation]:
                 score=score,
                 excerpt=_make_excerpt(str(passage["text"])),
                 cited=False,
+                arxiv_id=metadata.get("arxiv_id"),
+                authors=metadata.get("authors"),
+                categories=metadata.get("categories"),
+                doi=metadata.get("doi"),
+                update_date=metadata.get("update_date"),
             )
         )
     return citations

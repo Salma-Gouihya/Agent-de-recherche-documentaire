@@ -65,6 +65,11 @@ class SourceItem(BaseModel):
     score: float
     excerpt: str
     cited: bool = False
+    arxiv_id: str | None = None
+    authors: str | None = None
+    categories: str | None = None
+    doi: str | None = None
+    update_date: str | None = None
 
 
 class AskResponse(BaseModel):
